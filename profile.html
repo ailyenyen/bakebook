@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - BakeBook</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital@0;1&family=Roboto:wght@400;500;700&family=Inter:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html#about" class="nav-link">ABOUT</a></li>
+                <li><a href="index.html#recipes" class="nav-link">RECIPES</a></li>
+                <li><a href="index.html#creators" class="nav-link">CREATORS</a></li>
+            </ul>
+            <div class="logo">
+                <a href="index.html"><img src="assets/bakebook%20LOGO.png" alt="BakeBook Logo" class="logo-img"></a>
+            </div>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" id="searchBtn" aria-label="Search recipes">
+                    <img src="assets/search%20icon.png" alt="Search" class="icon-img">
+                </button>
+                <button class="nav-icon-btn" id="favoriteBtn" aria-label="View favorites">
+                    <img src="assets/heart%20icon.png" alt="Favorites" class="icon-img">
+                </button>
+                <button class="nav-icon-btn" id="accountBtn" aria-label="Account">
+                    <img src="assets/profile%20icon.png" alt="Account" class="icon-img">
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section style="padding: 2rem 2rem; max-width: 1200px; margin: 0 auto;">
+        <!-- Profile Tabs -->
+        <div class="tab-navigation" style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid #ddd;">
+            <button class="profile-tab-btn active" data-tab="info">Profile Info</button>
+            <button class="profile-tab-btn" data-tab="upload">Upload Recipe</button>
+            <button class="profile-tab-btn" data-tab="recipes">My Recipes</button>
+            <button class="profile-tab-btn" data-tab="settings">Settings</button>
+        </div>
+
+        <!-- Profile Info Tab -->
+        <div id="info" class="profile-tab-content active">
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start;">
+                <div style="text-align: center;">
+                    <img src="assets/Profile Picture.jpg" alt="Profile Picture" style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid #8C1007;">
+                    <button class="btn-secondary" onclick="alert('Upload profile picture feature coming soon!')" style="margin-top: 1rem;">Change Picture</button>
+                </div>
+                <div>
+                    <h1 id="userName" style="color: #8C1007; font-size: 2rem; margin-bottom: 0.5rem;">Sarah Johnson</h1>
+                    <p id="userHandle" style="color: #666; font-size: 1.1rem; margin-bottom: 1.5rem;">@baking_with_sarah</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                        <div style="background-color: var(--cream); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <p style="font-size: 2rem; font-weight: 700; color: #8C1007;">12</p>
+                            <p style="color: #666; font-size: 0.9rem;">Recipes Posted</p>
+                        </div>
+                        <div style="background-color: var(--cream); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <p style="font-size: 2rem; font-weight: 700; color: #8C1007;">4.8</p>
+                            <p style="color: #666; font-size: 0.9rem;">Average Rating</p>
+                        </div>
+                        <div style="background-color: var(--cream); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <p style="font-size: 2rem; font-weight: 700; color: #8C1007;">2.4K</p>
+                            <p style="color: #666; font-size: 0.9rem;">Followers</p>
+                        </div>
+                    </div>
+
+                    <div style="background-color: var(--cream); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <h3 style="color: #8C1007; margin-bottom: 0.75rem;">About Me</h3>
+                        <p style="color: #666; line-height: 1.6;">Passionate about baking and sharing delicious recipes with the community. Specialize in artisan breads and delicate pastries. Always experimenting with new flavors and techniques!</p>
+                    </div>
+
+                    <button class="btn-primary" onclick="editProfile()" style="margin-right: 0.5rem;">Edit Profile</button>
+                    <button class="btn-secondary" onclick="logout()" style="background-color: #3E0703; color: #ffffff;">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Recipe Tab -->
+        <div id="upload" class="profile-tab-content">
+            <h2 style="color: #8C1007; margin-bottom: 2rem;">Upload a New Recipe</h2>
+            <form id="uploadForm" style="max-width: 600px;">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Recipe Name *</label>
+                    <input type="text" id="recipeName" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Recipe Type *</label>
+                        <select id="recipeType" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                            <option value="">Select Type</option>
+                            <option value="bread">Bread</option>
+                            <option value="cakes">Cakes</option>
+                            <option value="cookies">Cookies</option>
+                            <option value="pastries">Pastries</option>
+                            <option value="desserts">Desserts</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Difficulty *</label>
+                        <select id="recipeDifficulty" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                            <option value="">Select Difficulty</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Dietary Preferences</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="dietary_vegan" value="vegan">
+                            <span>Vegan</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="dietary_glutenfree" value="gluten-free">
+                            <span>Gluten-free</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="dietary_dairyfree" value="dairy-free">
+                            <span>Dairy-free</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="dietary_nuts" value="nut-free">
+                            <span>Nut-free</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Description *</label>
+                    <textarea id="recipeDescription" required placeholder="Brief description of your recipe..." style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; min-height: 100px; font-family: Inter, sans-serif;"></textarea>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Ingredients *</label>
+                    <textarea id="recipeIngredients" required placeholder="One ingredient per line (e.g. 2 cups flour&#10;1 cup sugar&#10;2 eggs)" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; min-height: 120px; font-family: Inter, sans-serif;"></textarea>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Instructions *</label>
+                    <textarea id="recipeSteps" required placeholder="One step per line (e.g. Preheat oven to 350°F&#10;Mix dry ingredients&#10;Combine wet and dry ingredients)" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; min-height: 120px; font-family: Inter, sans-serif;"></textarea>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: #333;">Recipe Image *</label>
+                    <input type="file" id="recipeImage" accept="image/*" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">Recommended: 500x400px or larger</p>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem;">UPLOAD RECIPE</button>
+            </form>
+        </div>
+
+        <!-- My Recipes Tab -->
+        <div id="recipes" class="profile-tab-content">
+            <h2 style="color: #8C1007; margin-bottom: 2rem;">My Recipes</h2>
+            <div class="recipe-grid" id="userRecipesGrid">
+                <!-- User recipes will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="profile-tab-content">
+            <h2 style="color: #8C1007; margin-bottom: 2rem;">Account Settings</h2>
+            <div style="max-width: 600px;">
+                <div style="background-color: var(--cream); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <h3 style="color: #8C1007; margin-bottom: 1rem;">Email & Password</h3>
+                    <p style="color: #666; margin-bottom: 0.75rem;">Email: <strong>sarah.johnson@example.com</strong></p>
+                    <button class="btn-secondary" onclick="alert('Change password feature coming soon!')">Change Password</button>
+                </div>
+
+                <div style="background-color: var(--cream); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <h3 style="color: #8C1007; margin-bottom: 1rem;">Privacy Settings</h3>
+                    <label style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                        <input type="checkbox" id="publicProfile" checked>
+                        <span>Make profile public</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                        <input type="checkbox" id="recipeNotif" checked>
+                        <span>Notifications for recipe likes</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.75rem;">
+                        <input type="checkbox" id="commentNotif" checked>
+                        <span>Notifications for comments</span>
+                    </label>
+                </div>
+
+                <div style="background-color: var(--cream); padding: 1.5rem; border-radius: 8px;">
+                    <h3 style="color: #8C1007; margin-bottom: 1rem;">Delete Account</h3>
+                    <p style="color: #666; margin-bottom: 1rem;">This action cannot be undone. All your recipes and data will be permanently deleted.</p>
+                    <button onclick="deleteAccount()" style="background-color: #8C1007; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">Delete My Account</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalRecipeName"></h2>
+                <p id="modalRecipeDesc"></p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalRecipeImg" src="" alt="Recipe">
+                </div>
+                <div class="modal-info">
+                    <div class="modal-tabs">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="ingredients">Ingredients</button>
+                        <button class="tab-btn" data-tab="steps">Steps</button>
+                    </div>
+                    
+                    <div id="overview" class="tab-content active">
+                        <p id="modalRecipeFullDesc"></p>
+                    </div>
+                    
+                    <div id="ingredients" class="tab-content">
+                        <h3>Ingredients</h3>
+                        <ul id="ingredientsList"></ul>
+                    </div>
+                    
+                    <div id="steps" class="tab-content">
+                        <h3>Instructions</h3>
+                        <ol id="stepsList"></ol>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; margin: 1.5rem; justify-content: center;">
+                <button class="btn-secondary" onclick="editRecipe(currentEditingRecipe)" id="editBtn">EDIT</button>
+                <button class="btn-secondary" onclick="deleteRecipe(currentEditingRecipe)" style="background-color: #8C1007; color: white;">DELETE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content" style="max-width: 600px; height: auto;">
+            <span class="close close-search">&times;</span>
+            <div class="modal-header">
+                <h2>Search</h2>
+            </div>
+            <div class="modal-body" style="grid-template-columns: 1fr; padding: 2rem;">
+                <input type="text" id="navSearchInput" class="search-input" placeholder="Search recipes..." style="width: 100%; padding: 1rem; font-size: 1rem;">
+                <div id="searchResults" style="margin-top: 2rem; max-height: 400px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>BakeBook</h3>
+            <p>&copy; 2024 BakeBook. Where bakers showcase their craft.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+            <button class="btn-secondary" onclick="openFeedbackModal()" style="margin-top: 1rem; background-color: #8C1007; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 5px; cursor: pointer;">Send Feedback</button>
+        </div>
+    </footer>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; padding: 2.5rem; max-height: 90vh; overflow-y: auto;">
+            <span class="close" onclick="closeFeedbackModal()" style="font-size: 2rem; color: #8C1007; font-weight: bold;">&times;</span>
+            <h2 style="color: #8C1007; margin-bottom: 2rem; font-family: 'Source Serif Pro', serif; font-size: 2rem;">Send Us Your Feedback</h2>
+            <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Your Name</label>
+                    <input type="text" id="feedbackName" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Your Email</label>
+                    <input type="email" id="feedbackEmail" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Feedback Type</label>
+                    <select id="feedbackType" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; background-color: white; cursor: pointer; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                        <option value="">Select Type</option>
+                        <option value="Bug Report">Bug Report</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="General Feedback">General Feedback</option>
+                        <option value="Complaint">Complaint</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Message</label>
+                    <textarea id="feedbackMessage" required placeholder="Share your thoughts with us..." style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; min-height: 120px; max-height: 200px; font-family: Inter, sans-serif; resize: vertical; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1; padding: 1rem; font-size: 1rem; font-weight: 600;">SEND FEEDBACK</button>
+                    <button type="button" class="btn-secondary" onclick="closeFeedbackModal()" style="flex: 1; padding: 1rem; font-size: 1rem; font-weight: 600; background-color: #6c757d; color: white;">CANCEL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .profile-tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .profile-tab-btn:hover {
+            color: #8C1007;
+        }
+
+        .profile-tab-btn.active {
+            color: #8C1007;
+            border-bottom-color: #8C1007;
+        }
+
+        .profile-tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .profile-tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+
+    <script>
+        // Sample Recipe Data
+        const recipes = [
+            {
+                id: 1,
+                name: "Chocolate Chip Banana Bread",
+                type: "bread",
+                difficulty: "easy",
+                dietary: "",
+                rating: 4.8,
+                reviews: 234,
+                image: "assets/R1%20-%20Chocolate%20Chip%20Banana%20Bread.png",
+                description: "Moist and delicious banana bread loaded with chocolate chips. Perfect for breakfast or dessert.",
+                ingredients: [
+                    "3 ripe bananas, mashed",
+                    "1/2 cup butter, softened",
+                    "1 1/2 cups sugar",
+                    "2 eggs",
+                    "1 3/4 cups flour",
+                    "1 tsp baking soda",
+                    "1/4 tsp salt",
+                    "1 cup chocolate chips"
+                ],
+                steps: [
+                    "Preheat oven to 350°F",
+                    "Mix butter and sugar until creamy",
+                    "Add eggs one at a time",
+                    "Stir in mashed bananas",
+                    "Fold in dry ingredients",
+                    "Add chocolate chips",
+                    "Pour into greased loaf pan",
+                    "Bake for 60-65 minutes"
+                ]
+            },
+            {
+                id: 2,
+                name: "Gluten-free Cinnamon Rolls",
+                type: "pastries",
+                difficulty: "medium",
+                dietary: "gluten-free",
+                rating: 4.6,
+                reviews: 189,
+                image: "assets/R2%20-%20Gluten-free%20Cinnamon%20Rolls.png",
+                description: "Soft and fluffy cinnamon rolls made with gluten-free flour blend.",
+                ingredients: [
+                    "2 cups gluten-free flour",
+                    "1 cup milk, warmed",
+                    "3 tbsp sugar",
+                    "3 tbsp butter",
+                    "1 egg",
+                    "1 tbsp cinnamon",
+                    "Cream cheese frosting"
+                ],
+                steps: [
+                    "Mix wet and dry ingredients",
+                    "Knead into smooth dough",
+                    "Let rise for 1 hour",
+                    "Roll out and spread cinnamon filling",
+                    "Cut into rolls",
+                    "Bake at 375°F for 25 minutes",
+                    "Top with cream cheese frosting"
+                ]
+            },
+            {
+                id: 3,
+                name: "Peanut Butter Chocolate Tarts",
+                type: "cakes",
+                difficulty: "medium",
+                dietary: "",
+                rating: 4.9,
+                reviews: 312,
+                image: "assets/R3%20-%20Peanut%20Butter%20Chocolate%20Tarts.png",
+                description: "Rich chocolate and peanut butter tarts with a buttery crust.",
+                ingredients: [
+                    "2 cups flour",
+                    "1/2 cup peanut butter",
+                    "1/2 cup dark chocolate",
+                    "1 cup butter",
+                    "3/4 cup sugar",
+                    "2 eggs"
+                ],
+                steps: [
+                    "Make tart shells",
+                    "Prepare filling",
+                    "Bake at 350°F",
+                    "Cool completely",
+                    "Top with chocolate"
+                ]
+            },
+            {
+                id: 4,
+                name: "Chocolate Chip Cookies",
+                type: "cookies",
+                difficulty: "easy",
+                dietary: "",
+                rating: 4.7,
+                reviews: 428,
+                image: "assets/R4%20-%20Peanut%20Butter%20Chocolate%20Tarts.png",
+                description: "Crispy chocolate cookies with a delightful crunch.",
+                ingredients: [
+                    "2 cups flour",
+                    "1 cup chocolate chips",
+                    "1/2 cup sugar",
+                    "1/2 cup brown sugar",
+                    "1/2 cup butter",
+                    "1 egg",
+                    "1 tsp vanilla"
+                ],
+                steps: [
+                    "Cream butter and sugars",
+                    "Add egg and vanilla",
+                    "Mix in flour",
+                    "Fold in chocolate chips",
+                    "Scoop onto baking sheet",
+                    "Bake at 375°F for 12-14 minutes"
+                ]
+            }
+        ];
+
+        let userRecipes = [];
+        let currentEditingRecipe = null;
+
+        // DOM Elements
+        const profileTabBtns = document.querySelectorAll('.profile-tab-btn');
+        const profileTabContents = document.querySelectorAll('.profile-tab-content');
+        const uploadForm = document.getElementById('uploadForm');
+        const userRecipesGrid = document.getElementById('userRecipesGrid');
+        const recipeModal = document.getElementById('recipeModal');
+        const closeModal = document.querySelector('.close');
+        const searchModal = document.getElementById('searchModal');
+        const closeSearchBtn = document.querySelector('.close-search');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserRecipes();
+            setupProfileTabs();
+            setupForm();
+        });
+
+        // Setup Profile Tabs
+        function setupProfileTabs() {
+            profileTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabName = btn.getAttribute('data-tab');
+                    
+                    profileTabBtns.forEach(b => b.classList.remove('active'));
+                    profileTabContents.forEach(content => content.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    document.getElementById(tabName).classList.add('active');
+
+                    if (tabName === 'recipes') {
+                        renderUserRecipes();
+                    }
+                });
+            });
+        }
+
+        // Load User Recipes from localStorage
+        function loadUserRecipes() {
+            const saved = localStorage.getItem('bakebookUserRecipes');
+            userRecipes = saved ? JSON.parse(saved) : [];
+        }
+
+        // Save User Recipes to localStorage
+        function saveUserRecipes() {
+            localStorage.setItem('bakebookUserRecipes', JSON.stringify(userRecipes));
+        }
+
+        // Setup Form
+        function setupForm() {
+            uploadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const dietary = [];
+                document.querySelectorAll('input[id^="dietary_"]:checked').forEach(cb => {
+                    dietary.push(cb.value);
+                });
+
+                const newRecipe = {
+                    id: Date.now(),
+                    name: document.getElementById('recipeName').value,
+                    type: document.getElementById('recipeType').value,
+                    difficulty: document.getElementById('recipeDifficulty').value,
+                    dietary: dietary.join(', '),
+                    rating: 0,
+                    reviews: 0,
+                    image: 'assets/default-recipe.png',
+                    description: document.getElementById('recipeDescription').value,
+                    ingredients: document.getElementById('recipeIngredients').value.split('\n').filter(i => i.trim()),
+                    steps: document.getElementById('recipeSteps').value.split('\n').filter(s => s.trim()),
+                    author: 'Sarah Johnson'
+                };
+
+                userRecipes.push(newRecipe);
+                saveUserRecipes();
+                
+                alert('Recipe uploaded successfully!');
+                uploadForm.reset();
+                
+                // Switch to My Recipes tab
+                document.querySelector('[data-tab="recipes"]').click();
+            });
+        }
+
+        // Render User Recipes
+        function renderUserRecipes() {
+            userRecipesGrid.innerHTML = '';
+
+            if (userRecipes.length === 0) {
+                userRecipesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; font-style: italic;">No recipes uploaded yet. Share your first recipe!</p>';
+                return;
+            }
+
+            userRecipes.forEach(recipe => {
+                const card = document.createElement('div');
+                card.className = 'recipe-card';
+                const isFavorited = getFavorites().includes(recipe.id);
+                card.innerHTML = `
+                    <img src="${recipe.image}" alt="${recipe.name}" class="recipe-card-img">
+                    <button class="favorite-btn ${isFavorited ? 'favorited' : ''}" onclick="toggleFavorite(event, ${recipe.id})" title="${isFavorited ? 'Remove from favorites' : 'Add to favorites'}">
+                        ♥
+                    </button>
+                    <div class="recipe-card-content">
+                        <h3 class="recipe-card-title">${recipe.name}</h3>
+                        <p class="recipe-card-subtitle">${recipe.difficulty.charAt(0).toUpperCase() + recipe.difficulty.slice(1)}</p>
+                        <div class="recipe-card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span>${recipe.rating} (${recipe.reviews})</span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('favorite-btn')) return;
+                    currentEditingRecipe = recipe.id;
+                    openRecipeModal(recipe);
+                    document.getElementById('editBtn').style.display = 'block';
+                });
+                userRecipesGrid.appendChild(card);
+            });
+        }
+
+        // Favorites Management Functions
+        function getFavorites() {
+            const favorites = localStorage.getItem('bakebookFavorites');
+            return favorites ? JSON.parse(favorites) : [];
+        }
+
+        function toggleFavorite(event, recipeId) {
+            event.stopPropagation();
+            const favorites = getFavorites();
+            const btn = event.target;
+            
+            if (favorites.includes(recipeId)) {
+                const updated = favorites.filter(id => id !== recipeId);
+                localStorage.setItem('bakebookFavorites', JSON.stringify(updated));
+                btn.classList.remove('favorited');
+            } else {
+                favorites.push(recipeId);
+                localStorage.setItem('bakebookFavorites', JSON.stringify(favorites));
+                btn.classList.add('favorited');
+            }
+        }
+
+        // Open Recipe Modal
+        function openRecipeModal(recipe) {
+            document.getElementById('modalRecipeName').textContent = recipe.name;
+            document.getElementById('modalRecipeDesc').textContent = recipe.description;
+            document.getElementById('modalRecipeFullDesc').textContent = recipe.description;
+            document.getElementById('modalRecipeImg').src = recipe.image;
+            
+            const ingredientsList = document.getElementById('ingredientsList');
+            ingredientsList.innerHTML = recipe.ingredients.map(ing => `<li>${ing}</li>`).join('');
+            
+            const stepsList = document.getElementById('stepsList');
+            stepsList.innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join('');
+            
+            setupTabFunctionality();
+            recipeModal.style.display = 'block';
+        }
+
+        // Close Modal
+        closeModal.onclick = () => {
+            recipeModal.style.display = 'none';
+        };
+
+        window.onclick = (event) => {
+            if (event.target === recipeModal) {
+                recipeModal.style.display = 'none';
+            }
+        };
+
+        // Setup Tab Functionality
+        function setupTabFunctionality() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabName = btn.getAttribute('data-tab');
+                    
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    document.getElementById(tabName).classList.add('active');
+                });
+            });
+        }
+
+        // Edit Recipe
+        function editRecipe(recipeId) {
+            const recipe = userRecipes.find(r => r.id === recipeId);
+            if (!recipe) return;
+
+            document.getElementById('recipeName').value = recipe.name;
+            document.getElementById('recipeType').value = recipe.type;
+            document.getElementById('recipeDifficulty').value = recipe.difficulty;
+            document.getElementById('recipeDescription').value = recipe.description;
+            document.getElementById('recipeIngredients').value = recipe.ingredients.join('\n');
+            document.getElementById('recipeSteps').value = recipe.steps.join('\n');
+
+            recipeModal.style.display = 'none';
+            document.querySelector('[data-tab="upload"]').click();
+
+            alert('Edit the recipe and submit to update changes.');
+        }
+
+        // Delete Recipe
+        function deleteRecipe(recipeId) {
+            if (confirm('Are you sure you want to delete this recipe?')) {
+                userRecipes = userRecipes.filter(r => r.id !== recipeId);
+                saveUserRecipes();
+                recipeModal.style.display = 'none';
+                renderUserRecipes();
+                alert('Recipe deleted successfully!');
+            }
+        }
+
+        // Edit Profile
+        function editProfile() {
+            alert('Edit profile feature coming soon!');
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('bakebookUser');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Delete Account
+        function deleteAccount() {
+            if (confirm('Are you absolutely sure? This cannot be undone.')) {
+                if (confirm('This will permanently delete all your data. Type "DELETE" to confirm.')) {
+                    localStorage.removeItem('bakebookUser');
+                    localStorage.removeItem('bakebookUserRecipes');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        // Navigation
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            searchModal.style.display = 'block';
+        });
+
+        closeSearchBtn.addEventListener('click', () => {
+            searchModal.style.display = 'none';
+        });
+
+        document.getElementById('navSearchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const allRecipes = [...recipes, ...userRecipes];
+            const filtered = allRecipes.filter(recipe => 
+                recipe.name.toLowerCase().includes(search)
+            );
+
+            const searchResults = document.getElementById('searchResults');
+            if (!search) {
+                searchResults.innerHTML = '';
+                return;
+            }
+
+            if (filtered.length === 0) {
+                searchResults.innerHTML = '<p style="text-align: center; color: #666;">No recipes found.</p>';
+                return;
+            }
+
+            searchResults.innerHTML = filtered.map(recipe => `
+                <div style="padding: 1rem; background-color: var(--cream); border-radius: 8px; margin-bottom: 0.75rem; cursor: pointer;" onclick="openRecipeModal(JSON.parse('${JSON.stringify(recipe).replace(/'/g, "\\'")}'))">
+                    <p style="font-weight: 500; color: #8C1007;">${recipe.name}</p>
+                    <p style="font-size: 0.85rem; color: #666;">${recipe.difficulty} • ${recipe.type}</p>
+                </div>
+            `).join('');
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === searchModal) {
+                searchModal.style.display = 'none';
+            }
+        });
+
+        document.getElementById('favoriteBtn').addEventListener('click', () => {
+            window.location.href = 'favorites.html';
+        });
+
+        // Feedback Modal Functions
+        function openFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'block';
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'none';
+            document.getElementById('feedbackForm').reset();
+        }
+
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('feedbackName').value;
+            const email = document.getElementById('feedbackEmail').value;
+            const type = document.getElementById('feedbackType').value;
+            const message = document.getElementById('feedbackMessage').value;
+            
+            // Create mailto link with feedback details
+            const subject = encodeURIComponent(`BakeBook Feedback: ${type}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nFeedback Type: ${type}\n\nMessage:\n${message}`);
+            const mailtoLink = `mailto:mallenjanmayen@gmail.com?subject=${subject}&body=${body}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show confirmation and close modal
+            setTimeout(() => {
+                alert('Thank you for your feedback! Your email client will open with your message.');
+                closeFeedbackModal();
+            }, 500);
+        }
+
+        // Close feedback modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const feedbackModal = document.getElementById('feedbackModal');
+            if (event.target === feedbackModal) {
+                closeFeedbackModal();
+            }
+        });
+    </script>
+</body>
+</html>

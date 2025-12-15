@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BakeBook - Where Bakers Showcase Their Craft</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital@0;1&family=Roboto:wght@400;500;700&family=Inter:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link">ABOUT</a></li>
+                <li><a href="#recipes" class="nav-link">RECIPES</a></li>
+                <li><a href="#creators" class="nav-link">CREATORS</a></li>
+            </ul>
+            <div class="logo">
+                <img src="assets/bakebook%20LOGO.png" alt="BakeBook Logo" class="logo-img">
+            </div>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" id="searchBtn" aria-label="Search recipes">
+                    <img src="assets/search%20icon.png" alt="Search" class="icon-img">
+                </button>
+                <button class="nav-icon-btn" id="favoriteBtn" aria-label="View favorites">
+                    <img src="assets/heart%20icon.png" alt="Favorites" class="icon-img">
+                </button>
+                <button class="nav-icon-btn" id="accountBtn" aria-label="Account">
+                    <img src="assets/profile%20icon.png" alt="Account" class="icon-img">
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Where bakers showcase their craft</h1>
+            <p class="hero-subtitle">BakeBook brings bakers together to share, learn, and create. A space built for inspiration, discovery, and the simple joy of crafting something delicious.</p>
+            <button class="btn-primary" id="discoverBtn">DISCOVER</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-subtitle">about</h2>
+                <h1 class="section-title">bakebook</h1>
+                <p class="about-text">
+                    BakeBook brings bakers together to share recipes that inspired us, step-by-step instructions, discover what fellow bakers are making, and rate the recipes you try. But we're more than a recipe-sharing platform built by bakers who actually help you make every recipe work for you in any situation. All our tools let you convert measurements, scale ingredient up or down, calculate total costs and profit margins, and find substitutions when you're missing an ingredient. It's the recipe-sharing platform built by bakers, for bakers.
+                </p>
+                <button class="btn-secondary" id="joinUsBtn">JOIN US</button>
+            </div>
+            <div class="about-gallery">
+                <div class="gallery-item-large">
+                    <img src="assets/about%20img%201.png" alt="Baking creation">
+                </div>
+                <div class="gallery-grid">
+                    <img src="assets/about%20img%202.png" alt="Baking process">
+                    <img src="assets/about%20img%203.png" alt="Finished product">
+                    <img src="assets/about%20img%204.png" alt="Baking inspiration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Section -->
+    <section class="recipes-section" id="recipes">
+        <h1 class="section-title centered">Discover New Recipes!</h1>
+
+        <div class="recipe-grid" id="recipeGrid">
+            <!-- Recipes will be populated by JavaScript -->
+        </div>
+        <div class="button-center">
+            <button class="btn-primary" id="exploreMoreBtn">EXPLORE MORE RECIPES</button>
+        </div>
+    </section>
+
+    <!-- Creators Section -->
+    <section class="creators-section" id="creators">
+        <h1 class="section-title centered">Our Most Popular Creators</h1>
+        <div class="creators-grid" id="creatorsGrid">
+            <!-- Creators will be populated by JavaScript -->
+        </div>
+        <div class="button-center">
+            <button class="btn-primary" id="discoverMoreCreatorsBtn">DISCOVER MORE CREATORS</button>
+        </div>
+    </section>
+
+    <!-- Modal for Recipe Details -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalRecipeName"></h2>
+                <p id="modalRecipeDesc"></p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalRecipeImg" src="" alt="Recipe">
+                </div>
+                <div class="modal-info">
+                    <div class="modal-tabs">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="ingredients">Ingredients</button>
+                        <button class="tab-btn" data-tab="steps">Steps</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews</button>
+                        <button class="tab-btn" data-tab="tools">Tools</button>
+                    </div>
+                    
+                    <div id="overview" class="tab-content active">
+                        <p id="modalRecipeFullDesc"></p>
+                    </div>
+                    
+                    <div id="ingredients" class="tab-content">
+                        <h3>Ingredients</h3>
+                        <ul id="ingredientsList"></ul>
+                    </div>
+                    
+                    <div id="steps" class="tab-content">
+                        <h3>Instructions</h3>
+                        <ol id="stepsList"></ol>
+                    </div>
+                    
+                    <div id="reviews" class="tab-content">
+                        <h3>Reviews</h3>
+                        <div id="reviewsList" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+                    </div>
+                    
+                    <div id="tools" class="tab-content">
+                        <h3>Recipe Tools</h3>
+                        <div class="tool-tabs">
+                            <button class="tool-tab-btn active" data-tool="conversion">Unit Conversion</button>
+                            <button class="tool-tab-btn" data-tool="scaling">Scale Recipe</button>
+                            <button class="tool-tab-btn" data-tool="cost">Calculate Cost</button>
+                        </div>
+                        <div id="conversion" class="tool-tab-content active"></div>
+                        <div id="scaling" class="tool-tab-content"></div>
+                        <div id="cost" class="tool-tab-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Sign-in/Register -->
+    <div id="authModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close close-auth">&times;</span>
+            <div class="modal-header">
+                <h2>Join BakeBook</h2>
+            </div>
+            <div class="modal-body" style="grid-template-columns: 1fr; overflow-y: auto;">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                        <button class="tab-btn active" data-auth-tab="signin" style="flex: 1; text-align: center;">Sign In</button>
+                        <button class="tab-btn" data-auth-tab="register" style="flex: 1; text-align: center;">Register</button>
+                    </div>
+                    
+                    <div id="signin-tab" class="auth-tab-content active">
+                        <form style="display: flex; flex-direction: column; gap: 1rem;">
+                            <input type="email" placeholder="Email" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <input type="password" placeholder="Password" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <button type="submit" class="btn-primary" style="width: 100%; padding: 0.75rem;">Sign In</button>
+                        </form>
+                    </div>
+                    
+                    <div id="register-tab" class="auth-tab-content" style="display: none;">
+                        <form style="display: flex; flex-direction: column; gap: 1rem;">
+                            <input type="text" placeholder="Full Name" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <input type="email" placeholder="Email" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <input type="password" placeholder="Password" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <input type="password" placeholder="Confirm Password" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <button type="submit" class="btn-primary" style="width: 100%; padding: 0.75rem;">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content" style="max-width: 600px; height: auto;">
+            <span class="close close-search">&times;</span>
+            <div class="modal-header">
+                <h2>Search</h2>
+            </div>
+            <div class="modal-body" style="grid-template-columns: 1fr; padding: 2rem;">
+                <input type="text" id="navSearchInput" class="search-input" placeholder="Search recipes and creators..." style="width: 100%; padding: 1rem; font-size: 1rem;">
+                <div id="searchResults" style="margin-top: 2rem; max-height: 400px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Creator Profile -->
+    <div id="creatorModal" class="modal">
+        <div class="modal-content">
+            <span class="close close-creator">&times;</span>
+            <div class="modal-body creator-modal-body">
+                <div class="creator-profile-section">
+                    <img id="modalCreatorImg" src="" alt="Creator" class="creator-profile-img">
+                    <h2 id="modalCreatorName"></h2>
+                    <p id="modalCreatorHandle"></p>
+                    <button class="btn-primary" style="margin-top: 1rem;">Follow</button>
+                </div>
+                <div class="creator-info-section">
+                    <div class="creator-stats">
+                        <div class="stat">
+                            <p class="stat-number" id="creatorRecipeCount">0</p>
+                            <p class="stat-label">Recipes</p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-number" id="creatorFollowerCount">0</p>
+                            <p class="stat-label">Followers</p>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 2rem; color: #8C1007;">Recent Recipes</h3>
+                    <div id="creatorRecipes" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>BakeBook</h3>
+            <p>&copy; 2024 BakeBook. Where bakers showcase their craft.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+            <button class="btn-secondary" onclick="openFeedbackModal()" style="margin-top: 1rem; background-color: #8C1007; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 5px; cursor: pointer;">Send Feedback</button>
+        </div>
+    </footer>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; padding: 2.5rem; max-height: 90vh; overflow-y: auto;">
+            <span class="close" onclick="closeFeedbackModal()" style="font-size: 2rem; color: #8C1007; font-weight: bold;">&times;</span>
+            <h2 style="color: #8C1007; margin-bottom: 2rem; font-family: 'Source Serif Pro', serif; font-size: 2rem;">Send Us Your Feedback</h2>
+            <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Your Name</label>
+                    <input type="text" id="feedbackName" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Your Email</label>
+                    <input type="email" id="feedbackEmail" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Feedback Type</label>
+                    <select id="feedbackType" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; background-color: white; cursor: pointer; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                        <option value="">Select Type</option>
+                        <option value="Bug Report">Bug Report</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="General Feedback">General Feedback</option>
+                        <option value="Complaint">Complaint</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Message</label>
+                    <textarea id="feedbackMessage" required placeholder="Share your thoughts with us..." style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; min-height: 120px; max-height: 200px; font-family: Inter, sans-serif; resize: vertical; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1; padding: 1rem; font-size: 1rem; font-weight: 600;">SEND FEEDBACK</button>
+                    <button type="button" class="btn-secondary" onclick="closeFeedbackModal()" style="flex: 1; padding: 1rem; font-size: 1rem; font-weight: 600; background-color: #6c757d; color: white;">CANCEL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Feedback Modal Functions
+        function openFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'block';
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'none';
+            document.getElementById('feedbackForm').reset();
+        }
+
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('feedbackName').value;
+            const email = document.getElementById('feedbackEmail').value;
+            const type = document.getElementById('feedbackType').value;
+            const message = document.getElementById('feedbackMessage').value;
+            
+            // Create mailto link with feedback details
+            const subject = encodeURIComponent(`BakeBook Feedback: ${type}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nFeedback Type: ${type}\n\nMessage:\n${message}`);
+            const mailtoLink = `mailto:mallenjanmayen@gmail.com?subject=${subject}&body=${body}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show confirmation and close modal
+            setTimeout(() => {
+                alert('Thank you for your feedback! Your email client will open with your message.');
+                closeFeedbackModal();
+            }, 500);
+        }
+
+        // Close feedback modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const feedbackModal = document.getElementById('feedbackModal');
+            if (event.target === feedbackModal) {
+                closeFeedbackModal();
+            }
+        });
+    </script>
+</body>
+</html>

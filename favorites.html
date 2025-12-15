@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites - BakeBook</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital@0;1&family=Roboto:wght@400;500;700&family=Inter:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html#about" class="nav-link">ABOUT</a></li>
+                <li><a href="index.html#recipes" class="nav-link">RECIPES</a></li>
+                <li><a href="index.html#creators" class="nav-link">CREATORS</a></li>
+            </ul>
+            <div class="logo">
+                <a href="index.html"><img src="assets/bakebook%20LOGO.png" alt="BakeBook Logo" class="logo-img"></a>
+            </div>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" id="searchBtn" aria-label="Search recipes">
+                    <img src="assets/search%20icon.png" alt="Search" class="icon-img">
+                </button>
+                <button class="nav-icon-btn" id="favoriteBtn" aria-label="View favorites">
+                    <img src="assets/heart%20icon.png" alt="Favorites" class="icon-img">
+                </button>
+                <button class="nav-icon-btn" id="accountBtn" aria-label="Account">
+                    <img src="assets/profile%20icon.png" alt="Account" class="icon-img">
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Favorites Section -->
+    <section class="recipes-section" style="min-height: 100vh;">
+        <h1 class="section-title centered">My Favorites</h1>
+
+        <div class="recipe-grid" id="favoritesGrid">
+            <!-- Favorites will be populated by JavaScript -->
+        </div>
+
+        <div class="button-center" style="margin-bottom: 3rem;">
+            <button class="btn-primary" onclick="window.history.back()">BACK</button>
+        </div>
+    </section>
+
+    <!-- Modal for Recipe Details -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalRecipeName"></h2>
+                <p id="modalRecipeDesc"></p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalRecipeImg" src="" alt="Recipe">
+                </div>
+                <div class="modal-info">
+                    <div class="modal-tabs">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="ingredients">Ingredients</button>
+                        <button class="tab-btn" data-tab="steps">Steps</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews</button>
+                        <button class="tab-btn" data-tab="tools">Tools</button>
+                    </div>
+                    
+                    <div id="overview" class="tab-content active">
+                        <p id="modalRecipeFullDesc"></p>
+                    </div>
+                    
+                    <div id="ingredients" class="tab-content">
+                        <h3>Ingredients</h3>
+                        <ul id="ingredientsList"></ul>
+                    </div>
+                    
+                    <div id="steps" class="tab-content">
+                        <h3>Instructions</h3>
+                        <ol id="stepsList"></ol>
+                    </div>
+                    
+                    <div id="reviews" class="tab-content">
+                        <h3>Reviews</h3>
+                        <div id="reviewsList" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+                    </div>
+                    
+                    <div id="tools" class="tab-content">
+                        <h3>Recipe Tools</h3>
+                        <div class="tool-tabs">
+                            <button class="tool-tab-btn active" data-tool="conversion">Unit Conversion</button>
+                            <button class="tool-tab-btn" data-tool="scaling">Scale Recipe</button>
+                            <button class="tool-tab-btn" data-tool="cost">Calculate Cost</button>
+                        </div>
+                        <div id="conversion" class="tool-tab-content active"></div>
+                        <div id="scaling" class="tool-tab-content"></div>
+                        <div id="cost" class="tool-tab-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content" style="max-width: 600px; height: auto;">
+            <span class="close close-search">&times;</span>
+            <div class="modal-header">
+                <h2>Search</h2>
+            </div>
+            <div class="modal-body" style="grid-template-columns: 1fr; padding: 2rem;">
+                <input type="text" id="navSearchInput" class="search-input" placeholder="Search recipes..." style="width: 100%; padding: 1rem; font-size: 1rem;">
+                <div id="searchResults" style="margin-top: 2rem; max-height: 400px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>BakeBook</h3>
+            <p>&copy; 2024 BakeBook. Where bakers showcase their craft.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+            <button class="btn-secondary" onclick="openFeedbackModal()" style="margin-top: 1rem; background-color: #8C1007; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 5px; cursor: pointer;">Send Feedback</button>
+        </div>
+    </footer>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; padding: 2.5rem; max-height: 90vh; overflow-y: auto;">
+            <span class="close" onclick="closeFeedbackModal()" style="font-size: 2rem; color: #8C1007; font-weight: bold;">&times;</span>
+            <h2 style="color: #8C1007; margin-bottom: 2rem; font-family: 'Source Serif Pro', serif; font-size: 2rem;">Send Us Your Feedback</h2>
+            <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Your Name</label>
+                    <input type="text" id="feedbackName" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Your Email</label>
+                    <input type="email" id="feedbackEmail" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Feedback Type</label>
+                    <select id="feedbackType" required style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: Inter, sans-serif; background-color: white; cursor: pointer; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'">
+                        <option value="">Select Type</option>
+                        <option value="Bug Report">Bug Report</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="General Feedback">General Feedback</option>
+                        <option value="Complaint">Complaint</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; font-size: 0.95rem;">Message</label>
+                    <textarea id="feedbackMessage" required placeholder="Share your thoughts with us..." style="width: 100%; padding: 0.875rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; min-height: 120px; max-height: 200px; font-family: Inter, sans-serif; resize: vertical; transition: border-color 0.3s;" onfocus="this.style.borderColor='#8C1007'" onblur="this.style.borderColor='#ddd'"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1; padding: 1rem; font-size: 1rem; font-weight: 600;">SEND FEEDBACK</button>
+                    <button type="button" class="btn-secondary" onclick="closeFeedbackModal()" style="flex: 1; padding: 1rem; font-size: 1rem; font-weight: 600; background-color: #6c757d; color: white;">CANCEL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample Recipe Data
+        const recipes = [
+            {
+                id: 1,
+                name: "Chocolate Chip Banana Bread",
+                type: "bread",
+                difficulty: "easy",
+                dietary: "",
+                rating: 4.8,
+                reviews: 234,
+                image: "assets/R1%20-%20Chocolate%20Chip%20Banana%20Bread.png",
+                description: "Moist and delicious banana bread loaded with chocolate chips. Perfect for breakfast or dessert.",
+                ingredients: [
+                    "3 ripe bananas, mashed",
+                    "1/2 cup butter, softened",
+                    "1 1/2 cups sugar",
+                    "2 eggs",
+                    "1 3/4 cups flour",
+                    "1 tsp baking soda",
+                    "1/4 tsp salt",
+                    "1 cup chocolate chips"
+                ],
+                steps: [
+                    "Preheat oven to 350°F",
+                    "Mix butter and sugar until creamy",
+                    "Add eggs one at a time",
+                    "Stir in mashed bananas",
+                    "Fold in dry ingredients",
+                    "Add chocolate chips",
+                    "Pour into greased loaf pan",
+                    "Bake for 60-65 minutes"
+                ]
+            },
+            {
+                id: 2,
+                name: "Gluten-free Cinnamon Rolls",
+                type: "pastries",
+                difficulty: "medium",
+                dietary: "gluten-free",
+                rating: 4.6,
+                reviews: 189,
+                image: "assets/R2%20-%20Gluten-free%20Cinnamon%20Rolls.png",
+                description: "Soft and fluffy cinnamon rolls made with gluten-free flour blend.",
+                ingredients: [
+                    "2 cups gluten-free flour",
+                    "1 cup milk, warmed",
+                    "3 tbsp sugar",
+                    "3 tbsp butter",
+                    "1 egg",
+                    "1 tbsp cinnamon",
+                    "Cream cheese frosting"
+                ],
+                steps: [
+                    "Mix wet and dry ingredients",
+                    "Knead into smooth dough",
+                    "Let rise for 1 hour",
+                    "Roll out and spread cinnamon filling",
+                    "Cut into rolls",
+                    "Bake at 375°F for 25 minutes",
+                    "Top with cream cheese frosting"
+                ]
+            },
+            {
+                id: 3,
+                name: "Peanut Butter Chocolate Tarts",
+                type: "cakes",
+                difficulty: "medium",
+                dietary: "",
+                rating: 4.9,
+                reviews: 312,
+                image: "assets/R3%20-%20Peanut%20Butter%20Chocolate%20Tarts.png",
+                description: "Rich chocolate and peanut butter tarts with a buttery crust.",
+                ingredients: [
+                    "2 cups flour",
+                    "1/2 cup peanut butter",
+                    "1/2 cup dark chocolate",
+                    "1 cup butter",
+                    "3/4 cup sugar",
+                    "2 eggs"
+                ],
+                steps: [
+                    "Make tart shells",
+                    "Prepare filling",
+                    "Bake at 350°F",
+                    "Cool completely",
+                    "Top with chocolate"
+                ]
+            },
+            {
+                id: 4,
+                name: "Chocolate Chip Cookies",
+                type: "cookies",
+                difficulty: "easy",
+                dietary: "",
+                rating: 4.7,
+                reviews: 428,
+                image: "assets/R4%20-%20Peanut%20Butter%20Chocolate%20Tarts.png",
+                description: "Crispy chocolate cookies with a delightful crunch.",
+                ingredients: [
+                    "2 cups flour",
+                    "1 cup chocolate chips",
+                    "1/2 cup sugar",
+                    "1/2 cup brown sugar",
+                    "1/2 cup butter",
+                    "1 egg",
+                    "1 tsp vanilla"
+                ],
+                steps: [
+                    "Cream butter and sugars",
+                    "Add egg and vanilla",
+                    "Mix in flour",
+                    "Fold in chocolate chips",
+                    "Scoop onto baking sheet",
+                    "Bake at 375°F for 12-14 minutes"
+                ]
+            }
+        ];
+
+        const conversions = {
+            cups_to_grams: {
+                flour: 125,
+                sugar: 200,
+                butter: 240,
+                cocoa: 125,
+                chocolate_chips: 175
+            },
+            temperature: {
+                celsius_to_fahrenheit: (c) => (c * 9/5) + 32,
+                fahrenheit_to_celsius: (f) => (f - 32) * 5/9
+            }
+        };
+
+        // Get favorites from localStorage
+        function getFavorites() {
+            const favorites = localStorage.getItem('bakebookFavorites');
+            return favorites ? JSON.parse(favorites) : [];
+        }
+
+        // Toggle favorite
+        function toggleFavorite(event, recipeId) {
+            event.stopPropagation();
+            const favorites = getFavorites();
+            const btn = event.target;
+            
+            if (favorites.includes(recipeId)) {
+                const updated = favorites.filter(id => id !== recipeId);
+                localStorage.setItem('bakebookFavorites', JSON.stringify(updated));
+                btn.classList.remove('favorited');
+            } else {
+                favorites.push(recipeId);
+                localStorage.setItem('bakebookFavorites', JSON.stringify(favorites));
+                btn.classList.add('favorited');
+            }
+        }
+
+        // DOM Elements
+        const favoritesGrid = document.getElementById('favoritesGrid');
+        const recipeModal = document.getElementById('recipeModal');
+        const closeModal = document.querySelector('.close');
+        const searchModal = document.getElementById('searchModal');
+        const closeSearchBtn = document.querySelector('.close-search');
+        const navSearchInput = document.getElementById('navSearchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFavorites();
+        });
+
+        // Render Favorites
+        function renderFavorites() {
+            const favorites = getFavorites();
+            favoritesGrid.innerHTML = '';
+
+            if (favorites.length === 0) {
+                favoritesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; font-style: italic;">No favorite recipes yet. Start adding your favorites!</p>';
+                return;
+            }
+
+            const favoriteRecipes = recipes.filter(r => favorites.includes(r.id));
+
+            if (favoriteRecipes.length === 0) {
+                favoritesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; font-style: italic;">No recipes found in your favorites.</p>';
+                return;
+            }
+
+            favoriteRecipes.forEach(recipe => {
+                const card = document.createElement('div');
+                card.className = 'recipe-card';
+                const isFavorited = getFavorites().includes(recipe.id);
+                card.innerHTML = `
+                    <img src="${recipe.image}" alt="${recipe.name}" class="recipe-card-img">
+                    <button class="favorite-btn ${isFavorited ? 'favorited' : ''}" onclick="toggleFavorite(event, ${recipe.id})" title="${isFavorited ? 'Remove from favorites' : 'Add to favorites'}">
+                        ♥
+                    </button>
+                    <div class="recipe-card-content">
+                        <h3 class="recipe-card-title">${recipe.name}</h3>
+                        <p class="recipe-card-subtitle">${recipe.difficulty.charAt(0).toUpperCase() + recipe.difficulty.slice(1)}</p>
+                        <div class="recipe-card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span>${recipe.rating} (${recipe.reviews})</span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('favorite-btn')) return;
+                    openRecipeModal(recipe);
+                });
+                favoritesGrid.appendChild(card);
+            });
+        }
+
+        // Open Recipe Modal
+        function openRecipeModal(recipe) {
+            document.getElementById('modalRecipeName').textContent = recipe.name;
+            document.getElementById('modalRecipeDesc').textContent = recipe.description;
+            document.getElementById('modalRecipeFullDesc').textContent = recipe.description;
+            document.getElementById('modalRecipeImg').src = recipe.image;
+            
+            // Populate ingredients
+            const ingredientsList = document.getElementById('ingredientsList');
+            ingredientsList.innerHTML = recipe.ingredients.map(ing => `<li>${ing}</li>`).join('');
+            
+            // Populate steps
+            const stepsList = document.getElementById('stepsList');
+            stepsList.innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join('');
+            
+            // Populate reviews
+            const reviewsList = document.getElementById('reviewsList');
+            const sampleReviews = [
+                { name: "Emma Johnson", rating: 5, comment: "Absolutely delicious! Easy to follow recipe." },
+                { name: "Michael Chen", rating: 5, comment: "My family loved it. Will definitely make again." },
+                { name: "Sarah Williams", rating: 4, comment: "Great recipe! Took a bit longer than expected." },
+                { name: "David Brown", rating: 5, comment: "Perfect for beginners. Very detailed instructions." }
+            ];
+            reviewsList.innerHTML = sampleReviews.map(review => `
+                <div style="padding: 1rem; background-color: var(--cream); border-radius: 8px; border-left: 4px solid #8C1007;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <p style="font-weight: 500; color: #333;">${review.name}</p>
+                        <span style="color: #8C1007;">★★★★★</span>
+                    </div>
+                    <p style="color: #666; font-size: 0.9rem;">${review.comment}</p>
+                </div>
+            `).join('');
+            
+            // Setup conversion tool
+            const conversionDiv = document.getElementById('conversion');
+            conversionDiv.innerHTML = `
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Convert Temperature:</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="number" id="tempInput" placeholder="°C" style="flex: 1; padding: 0.5rem;">
+                        <button onclick="convertTemp()" class="btn-tool">Convert to °F</button>
+                    </div>
+                    <p id="tempResult" style="margin-top: 0.5rem; color: #333;"></p>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p style="font-weight: 500; margin-bottom: 0.5rem;">Common Conversions:</p>
+                    <p style="font-size: 0.9rem;">1 cup flour = 125g</p>
+                    <p style="font-size: 0.9rem;">1 cup sugar = 200g</p>
+                    <p style="font-size: 0.9rem;">1 cup butter = 240g</p>
+                </div>
+            `;
+            
+            // Setup scaling tool
+            const scalingDiv = document.getElementById('scaling');
+            scalingDiv.innerHTML = `
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                    <button onclick="scaleRecipe(0.5)" class="btn-tool">Halve</button>
+                    <button onclick="scaleRecipe(1)" class="btn-tool">Original</button>
+                    <button onclick="scaleRecipe(2)" class="btn-tool">Double</button>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Custom Servings:</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="number" id="servings" placeholder="Enter servings" min="1" style="flex: 1; padding: 0.5rem;">
+                        <button onclick="customScale()" class="btn-tool">Scale</button>
+                    </div>
+                </div>
+            `;
+            
+            // Setup cost tool
+            const costDiv = document.getElementById('cost');
+            costDiv.innerHTML = `
+                <p style="margin-bottom: 1rem;">Enter estimated costs for ingredients:</p>
+                <div id="costInputs" style="display: grid; gap: 0.75rem; margin-bottom: 1rem;"></div>
+                <button onclick="calculateCost()" class="btn-tool">Calculate Total Cost</button>
+                <div id="costResult" style="margin-top: 1rem; padding: 1rem; background-color: white; border-radius: 5px; display: none;">
+                    <p id="totalCost" style="font-weight: 500; color: #8C1007;"></p>
+                    <p id="costPerServing" style="font-size: 0.9rem; color: #666;"></p>
+                </div>
+            `;
+            
+            // Create ingredient cost inputs
+            const costInputs = document.getElementById('costInputs');
+            recipe.ingredients.forEach((ingredient, index) => {
+                const label = ingredient.split(',')[0] || ingredient;
+                costInputs.innerHTML += `<input type="number" placeholder="Cost for ${label}" data-index="${index}" step="0.01" min="0" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;">`;
+            });
+            
+            // Setup tab functionality
+            setupTabFunctionality();
+            
+            recipeModal.style.display = 'block';
+        }
+
+        // Close Modal
+        closeModal.onclick = () => {
+            recipeModal.style.display = 'none';
+        };
+
+        window.onclick = (event) => {
+            if (event.target === recipeModal) {
+                recipeModal.style.display = 'none';
+            }
+        };
+
+        // Setup Tab Functionality
+        function setupTabFunctionality() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabName = btn.getAttribute('data-tab');
+                    
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    document.getElementById(tabName).classList.add('active');
+                });
+            });
+            
+            const toolTabBtns = document.querySelectorAll('.tool-tab-btn');
+            const toolTabContents = document.querySelectorAll('.tool-tab-content');
+            
+            toolTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const toolName = btn.getAttribute('data-tool');
+                    
+                    toolTabBtns.forEach(b => b.classList.remove('active'));
+                    toolTabContents.forEach(content => content.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    document.getElementById(toolName).classList.add('active');
+                });
+            });
+        }
+
+        // Tool Functions
+        function convertTemp() {
+            const input = document.getElementById('tempInput').value;
+            if (input) {
+                const fahrenheit = conversions.temperature.celsius_to_fahrenheit(parseFloat(input));
+                document.getElementById('tempResult').textContent = `${input}°C = ${fahrenheit.toFixed(1)}°F`;
+            }
+        }
+
+        function scaleRecipe(factor) {
+            alert(`Recipe scaled by ${factor}x! All ingredients have been adjusted.`);
+        }
+
+        function customScale() {
+            const servings = document.getElementById('servings').value;
+            if (servings) {
+                alert(`Recipe scaled to ${servings} servings!`);
+            }
+        }
+
+        function calculateCost() {
+            let total = 0;
+            document.querySelectorAll('#costInputs input').forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                total += value;
+            });
+            
+            document.getElementById('costResult').style.display = 'block';
+            document.getElementById('totalCost').textContent = `Total Cost: $${total.toFixed(2)}`;
+            document.getElementById('costPerServing').textContent = `Cost Per Serving: $${(total / 4).toFixed(2)}`;
+        }
+
+        // Navigation
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            searchModal.style.display = 'block';
+            navSearchInput.focus();
+        });
+
+        closeSearchBtn.addEventListener('click', () => {
+            searchModal.style.display = 'none';
+        });
+
+        navSearchInput.addEventListener('input', () => {
+            const search = navSearchInput.value.toLowerCase();
+            const filtered = recipes.filter(recipe => 
+                recipe.name.toLowerCase().includes(search)
+            );
+
+            if (!search) {
+                searchResults.innerHTML = '';
+                return;
+            }
+
+            if (filtered.length === 0) {
+                searchResults.innerHTML = '<p style="text-align: center; color: #666;">No recipes found.</p>';
+                return;
+            }
+
+            searchResults.innerHTML = filtered.map(recipe => `
+                <div style="padding: 1rem; background-color: var(--cream); border-radius: 8px; margin-bottom: 0.75rem; cursor: pointer;" onclick="openRecipeModal(JSON.parse('${JSON.stringify(recipe).replace(/'/g, "\\'")}'))">
+                    <p style="font-weight: 500; color: #8C1007;">${recipe.name}</p>
+                    <p style="font-size: 0.85rem; color: #666;">${recipe.difficulty} • ${recipe.type}</p>
+                </div>
+            `).join('');
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === searchModal) {
+                searchModal.style.display = 'none';
+            }
+        });
+
+        document.getElementById('accountBtn').addEventListener('click', () => {
+            window.location.href = 'profile.html';
+        });
+
+        // Feedback Modal Functions
+        function openFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'block';
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'none';
+            document.getElementById('feedbackForm').reset();
+        }
+
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('feedbackName').value;
+            const email = document.getElementById('feedbackEmail').value;
+            const type = document.getElementById('feedbackType').value;
+            const message = document.getElementById('feedbackMessage').value;
+            
+            // Create mailto link with feedback details
+            const subject = encodeURIComponent(`BakeBook Feedback: ${type}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nFeedback Type: ${type}\n\nMessage:\n${message}`);
+            const mailtoLink = `mailto:mallenjanmayen@gmail.com?subject=${subject}&body=${body}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show confirmation and close modal
+            setTimeout(() => {
+                alert('Thank you for your feedback! Your email client will open with your message.');
+                closeFeedbackModal();
+            }, 500);
+        }
+
+        // Close feedback modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const feedbackModal = document.getElementById('feedbackModal');
+            if (event.target === feedbackModal) {
+                closeFeedbackModal();
+            }
+        });
+    </script>
+</body>
+</html>
